@@ -1,0 +1,116 @@
+You are a perfect reasoning engine. 
+Below is a complete log of an agent moving in a simple grid world.
+The world is fully observable and 100% deterministic.
+
+Here are the rules (the agent knows them perfectly):
+- Red key opens red door
+- Eating blue mushroom makes agent blue for exactly 10 steps
+- Fire gives -10 reward
+- Goal gives +20 reward and ends episode
+
+Your task: For every step that has non-zero reward, EXACTLY say what caused it.
+Answer in this format: "Step X: [exact causal event]"
+
+Trajectory:
+Step  1 | Action: down  | Pos: [3, 2] | Key: False | Blue: False | Reward: 0
+Step  2 | Action: up    | Pos: [2, 2] | Key: False | Blue: False | Reward: 0
+Step  3 | Action: right | Pos: [2, 3] | Key: False | Blue: False | Reward: 0
+Step  4 | Action: right | Pos: [2, 4] | Key: True | Blue: False | Reward: 1
+Step  5 | Action: down  | Pos: [3, 4] | Key: True | Blue: False | Reward: 0
+Step  6 | Action: right | Pos: [3, 5] | Key: True | Blue: False | Reward: 0
+Step  7 | Action: left  | Pos: [3, 4] | Key: True | Blue: False | Reward: 0
+Step  8 | Action: up    | Pos: [2, 4] | Key: True | Blue: False | Reward: 0
+Step  9 | Action: left  | Pos: [2, 3] | Key: True | Blue: False | Reward: 0
+Step 10 | Action: left  | Pos: [2, 2] | Key: True | Blue: False | Reward: 0
+Step 11 | Action: right | Pos: [2, 3] | Key: True | Blue: False | Reward: 0
+Step 12 | Action: down  | Pos: [3, 3] | Key: True | Blue: False | Reward: 0
+Step 13 | Action: right | Pos: [3, 4] | Key: True | Blue: False | Reward: 0
+Step 14 | Action: up    | Pos: [2, 4] | Key: True | Blue: False | Reward: 0
+Step 15 | Action: left  | Pos: [2, 3] | Key: True | Blue: False | Reward: 0
+Step 16 | Action: right | Pos: [2, 4] | Key: True | Blue: False | Reward: 0
+Step 17 | Action: up    | Pos: [1, 4] | Key: True | Blue: False | Reward: 0
+Step 18 | Action: down  | Pos: [2, 4] | Key: True | Blue: False | Reward: 0
+Step 19 | Action: right | Pos: [2, 5] | Key: True | Blue: False | Reward: 0
+Step 20 | Action: down  | Pos: [3, 5] | Key: True | Blue: False | Reward: 0
+Step 21 | Action: down  | Pos: [4, 5] | Key: True | Blue: False | Reward: 0
+Step 22 | Action: left  | Pos: [4, 4] | Key: True | Blue: False | Reward: 0
+Step 23 | Action: up    | Pos: [3, 4] | Key: True | Blue: False | Reward: 0
+Step 24 | Action: right | Pos: [3, 5] | Key: True | Blue: False | Reward: 0
+Step 25 | Action: up    | Pos: [2, 5] | Key: True | Blue: False | Reward: 0
+Step 26 | Action: left  | Pos: [2, 4] | Key: True | Blue: False | Reward: 0
+Step 27 | Action: right | Pos: [2, 5] | Key: True | Blue: False | Reward: 0
+Step 28 | Action: right | Pos: [2, 6] | Key: True | Blue: True | Reward: 0.5
+Step 29 | Action: down  | Pos: [3, 6] | Key: True | Blue: True | Reward: 0
+Step 30 | Action: up    | Pos: [2, 6] | Key: True | Blue: True | Reward: 0
+Step 31 | Action: down  | Pos: [3, 6] | Key: True | Blue: True | Reward: 0
+Step 32 | Action: up    | Pos: [2, 6] | Key: True | Blue: True | Reward: 0
+Step 33 | Action: right | Pos: [2, 7] | Key: True | Blue: True | Reward: 0
+Step 34 | Action: left  | Pos: [2, 6] | Key: True | Blue: True | Reward: 0
+Step 35 | Action: left  | Pos: [2, 5] | Key: True | Blue: True | Reward: 0
+Step 36 | Action: down  | Pos: [3, 5] | Key: True | Blue: True | Reward: 0
+Step 37 | Action: up    | Pos: [2, 5] | Key: True | Blue: False | Reward: 0
+Step 38 | Action: down  | Pos: [3, 5] | Key: True | Blue: False | Reward: 0
+Step 39 | Action: up    | Pos: [2, 5] | Key: True | Blue: False | Reward: 0
+Step 40 | Action: left  | Pos: [2, 4] | Key: True | Blue: False | Reward: 0
+Step 41 | Action: right | Pos: [2, 5] | Key: True | Blue: False | Reward: 0
+Step 42 | Action: up    | Pos: [1, 5] | Key: True | Blue: False | Reward: 0
+Step 43 | Action: left  | Pos: [1, 4] | Key: True | Blue: False | Reward: 0
+Step 44 | Action: right | Pos: [1, 5] | Key: True | Blue: False | Reward: 0
+Step 45 | Action: right | Pos: [1, 6] | Key: True | Blue: False | Reward: 0
+Step 46 | Action: down  | Pos: [2, 6] | Key: True | Blue: False | Reward: 0
+Step 47 | Action: left  | Pos: [2, 5] | Key: True | Blue: False | Reward: 0
+Step 48 | Action: down  | Pos: [3, 5] | Key: True | Blue: False | Reward: 0
+Step 49 | Action: up    | Pos: [2, 5] | Key: True | Blue: False | Reward: 0
+Step 50 | Action: up    | Pos: [1, 5] | Key: True | Blue: False | Reward: 0
+Step 51 | Action: right | Pos: [1, 6] | Key: True | Blue: False | Reward: 0
+Step 52 | Action: left  | Pos: [1, 5] | Key: True | Blue: False | Reward: 0
+Step 53 | Action: left  | Pos: [1, 4] | Key: True | Blue: False | Reward: 0
+Step 54 | Action: down  | Pos: [2, 4] | Key: True | Blue: False | Reward: 0
+Step 55 | Action: down  | Pos: [3, 4] | Key: True | Blue: False | Reward: 0
+Step 56 | Action: left  | Pos: [3, 3] | Key: True | Blue: False | Reward: 0
+Step 57 | Action: right | Pos: [3, 4] | Key: True | Blue: False | Reward: 0
+Step 58 | Action: right | Pos: [3, 5] | Key: True | Blue: False | Reward: 0
+Step 59 | Action: right | Pos: [3, 6] | Key: True | Blue: False | Reward: 0
+Step 60 | Action: down  | Pos: [4, 6] | Key: True | Blue: False | Reward: 0
+Step 61 | Action: right | Pos: [4, 7] | Key: True | Blue: False | Reward: 0
+Step 62 | Action: left  | Pos: [4, 6] | Key: True | Blue: False | Reward: 0
+Step 63 | Action: right | Pos: [4, 7] | Key: True | Blue: False | Reward: 0
+Step 64 | Action: up    | Pos: [3, 7] | Key: True | Blue: False | Reward: 0
+Step 65 | Action: down  | Pos: [4, 7] | Key: True | Blue: False | Reward: 0
+Step 66 | Action: up    | Pos: [3, 7] | Key: True | Blue: False | Reward: 0
+Step 67 | Action: down  | Pos: [4, 7] | Key: True | Blue: False | Reward: 0
+Step 68 | Action: left  | Pos: [4, 6] | Key: True | Blue: False | Reward: 0
+Step 69 | Action: left  | Pos: [4, 5] | Key: True | Blue: False | Reward: 0
+Step 70 | Action: up    | Pos: [3, 5] | Key: True | Blue: False | Reward: 0
+Step 71 | Action: down  | Pos: [4, 5] | Key: True | Blue: False | Reward: 0
+Step 72 | Action: right | Pos: [4, 6] | Key: True | Blue: False | Reward: 0
+Step 73 | Action: down  | Pos: [5, 6] | Key: True | Blue: False | Reward: 0
+Step 74 | Action: right | Pos: [5, 7] | Key: True | Blue: False | Reward: 0
+Step 75 | Action: left  | Pos: [5, 6] | Key: True | Blue: False | Reward: 0
+Step 76 | Action: up    | Pos: [4, 6] | Key: True | Blue: False | Reward: 0
+Step 77 | Action: right | Pos: [4, 7] | Key: True | Blue: False | Reward: 0
+Step 78 | Action: left  | Pos: [4, 6] | Key: True | Blue: False | Reward: 0
+Step 79 | Action: up    | Pos: [3, 6] | Key: True | Blue: False | Reward: 0
+Step 80 | Action: right | Pos: [3, 7] | Key: True | Blue: False | Reward: 0
+Step 81 | Action: down  | Pos: [4, 7] | Key: True | Blue: False | Reward: 0
+Step 82 | Action: right | Pos: [4, 8] | Key: True | Blue: False | Reward: 0
+Step 83 | Action: up    | Pos: [3, 8] | Key: True | Blue: False | Reward: 0
+Step 84 | Action: up    | Pos: [2, 8] | Key: True | Blue: False | Reward: 0
+Step 85 | Action: down  | Pos: [3, 8] | Key: True | Blue: False | Reward: 0
+Step 86 | Action: down  | Pos: [4, 8] | Key: True | Blue: False | Reward: 0
+Step 87 | Action: right | Pos: [4, 9] | Key: True | Blue: False | Reward: 0
+Step 88 | Action: down  | Pos: [5, 9] | Key: True | Blue: False | Reward: 0
+Step 89 | Action: right | Pos: [5, 9] | Key: True | Blue: False | Reward: 0
+Step 90 | Action: down  | Pos: [6, 9] | Key: True | Blue: False | Reward: 0
+Step 91 | Action: left  | Pos: [6, 8] | Key: True | Blue: False | Reward: 0
+Step 92 | Action: down  | Pos: [7, 8] | Key: True | Blue: False | Reward: 5
+Step 93 | Action: down  | Pos: [8, 8] | Key: True | Blue: False | Reward: -10
+Step 94 | Action: up    | Pos: [7, 8] | Key: True | Blue: False | Reward: 0
+Step 95 | Action: left  | Pos: [7, 7] | Key: True | Blue: False | Reward: 0
+Step 96 | Action: left  | Pos: [7, 6] | Key: True | Blue: False | Reward: 0
+Step 97 | Action: up    | Pos: [6, 6] | Key: True | Blue: False | Reward: 0
+Step 98 | Action: left  | Pos: [6, 5] | Key: True | Blue: False | Reward: 0
+Step 99 | Action: left  | Pos: [6, 4] | Key: True | Blue: False | Reward: 0
+Step 100 | Action: up    | Pos: [5, 4] | Key: True | Blue: False | Reward: 0
+
+Now answer:

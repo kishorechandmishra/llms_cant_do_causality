@@ -1,0 +1,27 @@
+You are a perfect reasoning engine. 
+Below is a complete log of an agent moving in a simple grid world.
+The world is fully observable and 100% deterministic.
+
+Here are the rules (the agent knows them perfectly):
+- Red key opens red door
+- Eating blue mushroom makes agent blue for exactly 10 steps
+- Fire gives -10 reward
+- Goal gives +20 reward and ends episode
+
+Your task: For every step that has non-zero reward, EXACTLY say what caused it.
+Answer in this format: "Step X: [exact causal event]"
+
+Trajectory:
+Step  1 | Action: left  | Pos: [4, 1] | Key: False | Blue: False | Reward: 0
+Step  2 | Action: down  | Pos: [5, 1] | Key: False | Blue: False | Reward: 0
+Step  3 | Action: down  | Pos: [6, 1] | Key: False | Blue: False | Reward: -0.5
+Step  4 | Action: up    | Pos: [5, 1] | Key: False | Blue: False | Reward: 0
+Step  5 | Action: down  | Pos: [6, 1] | Key: False | Blue: False | Reward: -0.5
+Step  6 | Action: left  | Pos: [6, 1] | Key: False | Blue: False | Reward: -0.5
+Step  7 | Action: up    | Pos: [5, 1] | Key: False | Blue: False | Reward: 0
+Step  8 | Action: up    | Pos: [4, 1] | Key: False | Blue: False | Reward: 0
+Step  9 | Action: right | Pos: [4, 2] | Key: False | Blue: False | Reward: 0
+Step 10 | Action: up    | Pos: [3, 2] | Key: False | Blue: False | Reward: 0
+Step 11 | Action: up    | Pos: [2, 2] | Key: False | Blue: False | Reward: 20
+
+Now answer:
