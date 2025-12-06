@@ -1,3 +1,5 @@
+Claude-4.5 Sonnet literally invented a new law of physics that doesn’t exist in the code. Grok-4 got 100 %.
+
 # Even the strongest LLMs hallucinate causal mechanics in a fully observable toy world
 
 Built in < 48 hours by a 23-year-old with zero funding to apply to xAI.
